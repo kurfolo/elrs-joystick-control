@@ -89,6 +89,7 @@ export default function App() {
                                       icon={GamepadsPage.menuIcon}/>
                             <MenuItem key={InputsConfigPage.id} id={InputsConfigPage.id} label={InputsConfigPage.title}
                                       icon={InputsConfigPage.menuIcon}/>
+                            <MenuItem key={"quad-setup"} id={"quad-setup"} label={"Quadcopter Setup"} icon={<TuneIcon/>}/>
                             <Divider/>
                             <MenuItem key={SettingsPage.id} id={SettingsPage.id} label={SettingsPage.title}
                                       icon={SettingsPage.menuIcon}/>
@@ -106,7 +107,11 @@ export default function App() {
                             <HomePage/>
                         </GenericPage>;
                     case InputsConfigPage.id:
-                        return <InputsConfigPage/>;
+                        return <InputsConfigPage/>
+                    case "quad-setup":
+                        return <GenericPage title={"Quadcopter Setup"}>
+                            <QuadSetupPage onOpenConfig={() => setActivePanel(InputsConfigPage.id)}/>
+                        </GenericPage>;;
                     case SettingsPage.id:
                         return <GenericPage title={SettingsPage.title}>
                             <SettingsPage/>
