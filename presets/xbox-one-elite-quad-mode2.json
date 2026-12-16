@@ -1,0 +1,393 @@
+{
+  "nodes": [
+    {
+      "id": "gamepad",
+      "type": "gamepad",
+      "position": {
+        "x": 360,
+        "y": 80
+      },
+      "data": {
+        "label": "Xbox One Elite",
+        "name": "Xbox One Elite",
+        "id": "SELECT_GAMEPAD_ID"
+      }
+    },
+    {
+      "id": "axis-yaw",
+      "type": "axis",
+      "position": {
+        "x": 80,
+        "y": 280
+      },
+      "data": {
+        "label": "Yaw · axis 0",
+        "number": 0,
+        "deadzone": 2500,
+        "output_invert": "false"
+      }
+    },
+    {
+      "id": "axis-throttle",
+      "type": "axis",
+      "position": {
+        "x": 300,
+        "y": 280
+      },
+      "data": {
+        "label": "Throttle · axis 1",
+        "number": 1,
+        "deadzone": 0,
+        "output_invert": "true"
+      }
+    },
+    {
+      "id": "axis-lt",
+      "type": "axis",
+      "position": {
+        "x": 560,
+        "y": 280
+      },
+      "data": {
+        "label": "LT · axis 2",
+        "number": 2,
+        "deadzone": 0,
+        "output_invert": "false"
+      }
+    },
+    {
+      "id": "axis-roll",
+      "type": "axis",
+      "position": {
+        "x": 800,
+        "y": 280
+      },
+      "data": {
+        "label": "Roll · axis 3",
+        "number": 3,
+        "deadzone": 2500,
+        "output_invert": "false"
+      }
+    },
+    {
+      "id": "axis-pitch",
+      "type": "axis",
+      "position": {
+        "x": 1040,
+        "y": 280
+      },
+      "data": {
+        "label": "Pitch · axis 4",
+        "number": 4,
+        "deadzone": 2500,
+        "output_invert": "false"
+      }
+    },
+    {
+      "id": "lt-threshold",
+      "type": "number",
+      "position": {
+        "x": 520,
+        "y": 470
+      },
+      "data": {
+        "label": "LT threshold",
+        "output": 0
+      }
+    },
+    {
+      "id": "lt-held",
+      "type": "gt",
+      "position": {
+        "x": 720,
+        "y": 570
+      },
+      "data": {
+        "label": "LT pressed?",
+        "output_true": 32767,
+        "output_false": 0
+      }
+    },
+    {
+      "id": "gate-yaw",
+      "type": "if",
+      "position": {
+        "x": 80,
+        "y": 700
+      },
+      "data": {
+        "label": "Yaw enabled by LT",
+        "right_default": 0,
+        "negate_condition": "false"
+      }
+    },
+    {
+      "id": "gate-roll",
+      "type": "if",
+      "position": {
+        "x": 560,
+        "y": 700
+      },
+      "data": {
+        "label": "Roll enabled by LT",
+        "right_default": 0,
+        "negate_condition": "false"
+      }
+    },
+    {
+      "id": "gate-pitch",
+      "type": "if",
+      "position": {
+        "x": 1040,
+        "y": 700
+      },
+      "data": {
+        "label": "Pitch enabled by LT",
+        "right_default": 0,
+        "negate_condition": "false"
+      }
+    },
+    {
+      "id": "ch1",
+      "type": "channel",
+      "position": {
+        "x": 500,
+        "y": 930
+      },
+      "data": {
+        "label": "CH1 · Roll",
+        "number": 1
+      }
+    },
+    {
+      "id": "ch2",
+      "type": "channel",
+      "position": {
+        "x": 720,
+        "y": 930
+      },
+      "data": {
+        "label": "CH2 · Pitch",
+        "number": 2
+      }
+    },
+    {
+      "id": "ch3",
+      "type": "channel",
+      "position": {
+        "x": 940,
+        "y": 930
+      },
+      "data": {
+        "label": "CH3 · Throttle",
+        "number": 3
+      }
+    },
+    {
+      "id": "ch4",
+      "type": "channel",
+      "position": {
+        "x": 1160,
+        "y": 930
+      },
+      "data": {
+        "label": "CH4 · Yaw",
+        "number": 4
+      }
+    },
+    {
+      "id": "tx",
+      "type": "tx",
+      "position": {
+        "x": 800,
+        "y": 1170
+      },
+      "data": {
+        "label": "BetaFPV Micro TX",
+        "name": "BetaFPV Micro TX 1W",
+        "port": "COM5"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-gamepad-axis-yaw",
+      "source": "gamepad",
+      "target": "axis-yaw",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gamepad-axis-throttle",
+      "source": "gamepad",
+      "target": "axis-throttle",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gamepad-axis-lt",
+      "source": "gamepad",
+      "target": "axis-lt",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gamepad-axis-roll",
+      "source": "gamepad",
+      "target": "axis-roll",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gamepad-axis-pitch",
+      "source": "gamepad",
+      "target": "axis-pitch",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-lt-threshold",
+      "source": "lt-threshold",
+      "target": "lt-held",
+      "sourceHandle": "out1",
+      "targetHandle": "in2",
+      "type": "removable"
+    },
+    {
+      "id": "e-lt-axis",
+      "source": "axis-lt",
+      "target": "lt-held",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-yaw-condition",
+      "source": "lt-held",
+      "target": "gate-yaw",
+      "sourceHandle": "out1",
+      "targetHandle": "cond1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-yaw-axis",
+      "source": "axis-yaw",
+      "target": "gate-yaw",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-roll-condition",
+      "source": "lt-held",
+      "target": "gate-roll",
+      "sourceHandle": "out1",
+      "targetHandle": "cond1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-roll-axis",
+      "source": "axis-roll",
+      "target": "gate-roll",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-pitch-condition",
+      "source": "lt-held",
+      "target": "gate-pitch",
+      "sourceHandle": "out1",
+      "targetHandle": "cond1",
+      "type": "removable"
+    },
+    {
+      "id": "e-gate-pitch-axis",
+      "source": "axis-pitch",
+      "target": "gate-pitch",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch1",
+      "source": "gate-roll",
+      "target": "ch1",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch2",
+      "source": "gate-pitch",
+      "target": "ch2",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch3",
+      "source": "axis-throttle",
+      "target": "ch3",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch4",
+      "source": "gate-yaw",
+      "target": "ch4",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch1-tx",
+      "source": "ch1",
+      "target": "tx",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch2-tx",
+      "source": "ch2",
+      "target": "tx",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch3-tx",
+      "source": "ch3",
+      "target": "tx",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    },
+    {
+      "id": "e-ch4-tx",
+      "source": "ch4",
+      "target": "tx",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "removable"
+    }
+  ],
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.55
+  },
+  "metadata": {
+    "key": "inputs_config",
+    "details": {
+      "title": "Quadcopter Mode 2 preset"
+    }
+  }
+}
