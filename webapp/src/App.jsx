@@ -111,7 +111,7 @@ export default function App() {
                     case "quad-setup":
                         return <GenericPage title={"Quadcopter Setup"}>
                             <QuadSetupPage onOpenConfig={() => setActivePanel(InputsConfigPage.id)}/>
-                        </GenericPage>;;
+                        </GenericPage>;
                     case SettingsPage.id:
                         return <GenericPage title={SettingsPage.title}>
                             <SettingsPage/>
