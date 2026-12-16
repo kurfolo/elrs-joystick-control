@@ -4,8 +4,8 @@
       "id": "gamepad",
       "type": "gamepad",
       "position": {
-        "x": 360,
-        "y": 80
+        "x": 420,
+        "y": 40
       },
       "data": {
         "label": "Xbox One Elite",
@@ -17,8 +17,8 @@
       "id": "axis-yaw",
       "type": "axis",
       "position": {
-        "x": 80,
-        "y": 280
+        "x": 50,
+        "y": 260
       },
       "data": {
         "label": "Yaw · axis 0",
@@ -32,7 +32,7 @@
       "type": "axis",
       "position": {
         "x": 300,
-        "y": 280
+        "y": 260
       },
       "data": {
         "label": "Throttle · axis 1",
@@ -45,11 +45,11 @@
       "id": "axis-lt",
       "type": "axis",
       "position": {
-        "x": 560,
-        "y": 280
+        "x": 550,
+        "y": 260
       },
       "data": {
-        "label": "LT · axis 2",
+        "label": "LT enable · axis 2",
         "number": 2,
         "deadzone": 0,
         "output_invert": "false"
@@ -60,7 +60,7 @@
       "type": "axis",
       "position": {
         "x": 800,
-        "y": 280
+        "y": 260
       },
       "data": {
         "label": "Roll · axis 3",
@@ -73,8 +73,8 @@
       "id": "axis-pitch",
       "type": "axis",
       "position": {
-        "x": 1040,
-        "y": 280
+        "x": 1050,
+        "y": 260
       },
       "data": {
         "label": "Pitch · axis 4",
@@ -84,40 +84,104 @@
       }
     },
     {
-      "id": "lt-threshold",
+      "id": "lt-press-threshold",
       "type": "number",
       "position": {
-        "x": 520,
-        "y": 470
+        "x": 430,
+        "y": 430
       },
       "data": {
-        "label": "LT threshold",
-        "output": 0
+        "label": "LT activation threshold",
+        "output": 4000
       }
     },
     {
-      "id": "lt-held",
+      "id": "lt-release-threshold",
+      "type": "number",
+      "position": {
+        "x": 690,
+        "y": 430
+      },
+      "data": {
+        "label": "LT release threshold",
+        "output": -4000
+      }
+    },
+    {
+      "id": "lt-press-compare",
       "type": "gt",
       "position": {
-        "x": 720,
+        "x": 430,
         "y": 570
       },
       "data": {
-        "label": "LT pressed?",
+        "label": "LT above activation",
         "output_true": 32767,
         "output_false": 0
+      }
+    },
+    {
+      "id": "lt-release-compare",
+      "type": "lt",
+      "position": {
+        "x": 690,
+        "y": 570
+      },
+      "data": {
+        "label": "LT below release",
+        "output_true": 32767,
+        "output_false": 0
+      }
+    },
+    {
+      "id": "lt-active-case",
+      "type": "case",
+      "position": {
+        "x": 430,
+        "y": 720
+      },
+      "data": {
+        "label": "LT activation case",
+        "input_default": 32767,
+        "negate_condition": "false"
+      }
+    },
+    {
+      "id": "lt-inactive-case",
+      "type": "case",
+      "position": {
+        "x": 690,
+        "y": 720
+      },
+      "data": {
+        "label": "LT release case",
+        "input_default": "0",
+        "negate_condition": "false"
+      }
+    },
+    {
+      "id": "lt-hysteresis",
+      "type": "switch",
+      "position": {
+        "x": 560,
+        "y": 900
+      },
+      "data": {
+        "label": "LT with hysteresis",
+        "output_sticky": "true",
+        "output_default": "0"
       }
     },
     {
       "id": "gate-yaw",
       "type": "if",
       "position": {
-        "x": 80,
-        "y": 700
+        "x": 120,
+        "y": 1080
       },
       "data": {
         "label": "Yaw enabled by LT",
-        "right_default": 0,
+        "right_default": "0",
         "negate_condition": "false"
       }
     },
@@ -125,12 +189,12 @@
       "id": "gate-roll",
       "type": "if",
       "position": {
-        "x": 560,
-        "y": 700
+        "x": 580,
+        "y": 1080
       },
       "data": {
         "label": "Roll enabled by LT",
-        "right_default": 0,
+        "right_default": "0",
         "negate_condition": "false"
       }
     },
@@ -139,11 +203,11 @@
       "type": "if",
       "position": {
         "x": 1040,
-        "y": 700
+        "y": 1080
       },
       "data": {
         "label": "Pitch enabled by LT",
-        "right_default": 0,
+        "right_default": "0",
         "negate_condition": "false"
       }
     },
@@ -151,8 +215,8 @@
       "id": "ch1",
       "type": "channel",
       "position": {
-        "x": 500,
-        "y": 930
+        "x": 470,
+        "y": 1320
       },
       "data": {
         "label": "CH1 · Roll",
@@ -163,8 +227,8 @@
       "id": "ch2",
       "type": "channel",
       "position": {
-        "x": 720,
-        "y": 930
+        "x": 690,
+        "y": 1320
       },
       "data": {
         "label": "CH2 · Pitch",
@@ -175,8 +239,8 @@
       "id": "ch3",
       "type": "channel",
       "position": {
-        "x": 940,
-        "y": 930
+        "x": 910,
+        "y": 1320
       },
       "data": {
         "label": "CH3 · Throttle",
@@ -187,8 +251,8 @@
       "id": "ch4",
       "type": "channel",
       "position": {
-        "x": 1160,
-        "y": 930
+        "x": 1130,
+        "y": 1320
       },
       "data": {
         "label": "CH4 · Yaw",
@@ -200,7 +264,7 @@
       "type": "tx",
       "position": {
         "x": 800,
-        "y": 1170
+        "y": 1550
       },
       "data": {
         "label": "BetaFPV Micro TX",
@@ -211,7 +275,7 @@
   ],
   "edges": [
     {
-      "id": "e-gamepad-axis-yaw",
+      "id": "e-gamepad-yaw",
       "source": "gamepad",
       "target": "axis-yaw",
       "sourceHandle": "out1",
@@ -219,7 +283,7 @@
       "type": "rm"
     },
     {
-      "id": "e-gamepad-axis-throttle",
+      "id": "e-gamepad-throttle",
       "source": "gamepad",
       "target": "axis-throttle",
       "sourceHandle": "out1",
@@ -227,7 +291,7 @@
       "type": "rm"
     },
     {
-      "id": "e-gamepad-axis-lt",
+      "id": "e-gamepad-lt",
       "source": "gamepad",
       "target": "axis-lt",
       "sourceHandle": "out1",
@@ -235,7 +299,7 @@
       "type": "rm"
     },
     {
-      "id": "e-gamepad-axis-roll",
+      "id": "e-gamepad-roll",
       "source": "gamepad",
       "target": "axis-roll",
       "sourceHandle": "out1",
@@ -243,7 +307,7 @@
       "type": "rm"
     },
     {
-      "id": "e-gamepad-axis-pitch",
+      "id": "e-gamepad-pitch",
       "source": "gamepad",
       "target": "axis-pitch",
       "sourceHandle": "out1",
@@ -251,31 +315,79 @@
       "type": "rm"
     },
     {
-      "id": "e-lt-threshold",
-      "source": "lt-threshold",
-      "target": "lt-held",
-      "sourceHandle": "out1",
-      "targetHandle": "in2",
-      "type": "rm"
-    },
-    {
-      "id": "e-lt-axis",
+      "id": "e-lt-press-axis",
       "source": "axis-lt",
-      "target": "lt-held",
+      "target": "lt-press-compare",
       "sourceHandle": "out1",
       "targetHandle": "in1",
       "type": "rm"
     },
     {
-      "id": "e-gate-yaw-condition",
-      "source": "lt-held",
+      "id": "e-lt-press-threshold",
+      "source": "lt-press-threshold",
+      "target": "lt-press-compare",
+      "sourceHandle": "out1",
+      "targetHandle": "in2",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-release-axis",
+      "source": "axis-lt",
+      "target": "lt-release-compare",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-release-threshold",
+      "source": "lt-release-threshold",
+      "target": "lt-release-compare",
+      "sourceHandle": "out1",
+      "targetHandle": "in2",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-active-condition",
+      "source": "lt-press-compare",
+      "target": "lt-active-case",
+      "sourceHandle": "out1",
+      "targetHandle": "cond1",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-inactive-condition",
+      "source": "lt-release-compare",
+      "target": "lt-inactive-case",
+      "sourceHandle": "out1",
+      "targetHandle": "cond1",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-active-switch",
+      "source": "lt-active-case",
+      "target": "lt-hysteresis",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-lt-inactive-switch",
+      "source": "lt-inactive-case",
+      "target": "lt-hysteresis",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-yaw-condition",
+      "source": "lt-hysteresis",
       "target": "gate-yaw",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
       "type": "rm"
     },
     {
-      "id": "e-gate-yaw-axis",
+      "id": "e-yaw-axis",
       "source": "axis-yaw",
       "target": "gate-yaw",
       "sourceHandle": "out1",
@@ -283,15 +395,15 @@
       "type": "rm"
     },
     {
-      "id": "e-gate-roll-condition",
-      "source": "lt-held",
+      "id": "e-roll-condition",
+      "source": "lt-hysteresis",
       "target": "gate-roll",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
       "type": "rm"
     },
     {
-      "id": "e-gate-roll-axis",
+      "id": "e-roll-axis",
       "source": "axis-roll",
       "target": "gate-roll",
       "sourceHandle": "out1",
@@ -299,15 +411,15 @@
       "type": "rm"
     },
     {
-      "id": "e-gate-pitch-condition",
-      "source": "lt-held",
+      "id": "e-pitch-condition",
+      "source": "lt-hysteresis",
       "target": "gate-pitch",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
       "type": "rm"
     },
     {
-      "id": "e-gate-pitch-axis",
+      "id": "e-pitch-axis",
       "source": "axis-pitch",
       "target": "gate-pitch",
       "sourceHandle": "out1",
@@ -382,12 +494,12 @@
   "viewport": {
     "x": 0,
     "y": 0,
-    "zoom": 0.55
+    "zoom": 0.45
   },
   "metadata": {
     "key": "inputs_config",
     "details": {
-      "title": "Quadcopter Mode 2 preset"
+      "title": "Xbox Mode 2 quadcopter setup"
     }
   }
 }
