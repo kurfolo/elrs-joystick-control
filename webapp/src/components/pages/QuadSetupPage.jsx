@@ -33,7 +33,7 @@ function makeGraph(settings) {
     const axes = [
         ["yaw", "Yaw", settings.yawAxis, settings.yawDeadzone, settings.yawInvert, 50],
         ["throttle", "Throttle", settings.throttleAxis, 0, settings.throttleInvert, 300],
-        ["lt", "LT enable", settings.ltAxis, 0, false, 550],
+        ["lt", "LT enable", settings.ltAxis, 0, settings.ltInvert, 550],
         ["roll", "Roll", settings.rollAxis, settings.rollDeadzone, settings.rollInvert, 800],
         ["pitch", "Pitch", settings.pitchAxis, settings.pitchDeadzone, settings.pitchInvert, 1050]
     ];
@@ -100,7 +100,7 @@ export default function QuadSetupPage({onOpenConfig}) {
         yawAxis: 0, throttleAxis: 1, ltAxis: 2, rollAxis: 3, pitchAxis: 4,
         yawDeadzone: 2500, rollDeadzone: 2500, pitchDeadzone: 2500,
         ltThreshold: 0,
-        yawInvert: false, rollInvert: false, pitchInvert: false, throttleInvert: true
+        yawInvert: false, rollInvert: false, pitchInvert: false, throttleInvert: true, ltInvert: false
     });
 
     const refreshDevices = useCallback(async () => {
@@ -245,6 +245,7 @@ export default function QuadSetupPage({onOpenConfig}) {
                         {invertField("Inverti Pitch", "pitchInvert")}
                         {invertField("Inverti Throttle", "throttleInvert")}
                         {invertField("Inverti Yaw", "yawInvert")}
+                        {invertField("Inverti LT", "ltInvert")}
                     </Box>
                 </Stack>
             </Card>
