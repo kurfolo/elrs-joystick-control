@@ -25,6 +25,8 @@ import ExpressLRSSettingsPage from "./components/pages/ExpressLRSSettingsPage";
 import {SnackbarProvider} from "notistack";
 import {NotificationMessages} from "./components/misc/notifications";
 import AboutPage from "./components/pages/AboutPage";
+import QuadSetupPage from "./components/pages/QuadSetupPage";
+import TuneIcon from "@mui/icons-material/Tune";
 import "@fontsource/roboto";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
