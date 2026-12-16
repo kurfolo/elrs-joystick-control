@@ -46,17 +46,39 @@ function makeGraph(settings) {
         addEdge(`e-gamepad-${key}`, "gamepad", `axis-${key}`);
     }
 
-    addNode("lt-threshold", "number", "LT threshold", 550, 440, {output: settings.ltThreshold});
-    addEdge("e-lt-threshold", "lt-threshold", "lt-held", "in2");
-    addNode("lt-held", "gt", "LT pressed?", 730, 540, {output_true: 32767, output_false: 0});
-    addEdge("e-lt-axis", "axis-lt", "lt-held", "in1");
+    addNode("lt-press-threshold", "number", "LT activation threshold", 430, 430, {output: settings.ltPressThreshold});
+    addNode("lt-release-threshold", "number", "LT release threshold", 690, 430, {output: settings.ltReleaseThreshold});
+    addNode("lt-press-compare", "gt", "LT above activation", 430, 570, {output_true: 32767, output_false: 0});
+    addNode("lt-release-compare", "lt", "LT below release", 690, 570, {output_true: 32767, output_false: 0});
+    addEdge("e-lt-press-axis", "axis-lt", "lt-press-compare", "in1");
+    addEdge("e-lt-press-threshold", "lt-press-threshold", "lt-press-compare", "in2");
+    addEdge("e-lt-release-axis", "axis-lt", "lt-release-compare", "in1");
+    addEdge("e-lt-release-threshold", "lt-release-threshold", "lt-release-compare", "in2");
+
+    addNode("lt-active-case", "case", "LT activation case", 430, 720, {
+        input_default: 32767,
+        negate_condition: "false"
+    });
+    addNode("lt-inactive-case", "case", "LT release case", 690, 720, {
+        input_default: 0,
+        negate_condition: "false"
+    });
+    addEdge("e-lt-active-condition", "lt-press-compare", "lt-active-case", "cond1");
+    addEdge("e-lt-inactive-condition", "lt-release-compare", "lt-inactive-case", "cond1");
+
+    addNode("lt-hysteresis", "switch", "LT with hysteresis", 560, 900, {
+        output_sticky: "true",
+        output_default: 0
+    });
+    addEdge("e-lt-active-switch", "lt-active-case", "lt-hysteresis", "in1");
+    addEdge("e-lt-inactive-switch", "lt-inactive-case", "lt-hysteresis", "in1");
 
     for (const [axis, label, x] of [["yaw", "Yaw", 120], ["roll", "Roll", 580], ["pitch", "Pitch", 1040]]) {
-        addNode(`gate-${axis}`, "if", `${label} enabled by LT`, x, 720, {
+        addNode(`gate-${axis}`, "if", `${label} enabled by LT`, x, 1080, {
             right_default: 0,
             negate_condition: "false"
         });
-        addEdge(`e-${axis}-condition`, "lt-held", `gate-${axis}`, "cond1");
+        addEdge(`e-${axis}-condition`, "lt-hysteresis", `gate-${axis}`, "cond1");
         addEdge(`e-${axis}-axis`, `axis-${axis}`, `gate-${axis}`, "in1");
     }
 
@@ -99,7 +121,7 @@ export default function QuadSetupPage({onOpenConfig}) {
     const [settings, setSettings] = useState({
         yawAxis: 0, throttleAxis: 1, ltAxis: 2, rollAxis: 3, pitchAxis: 4,
         yawDeadzone: 2500, rollDeadzone: 2500, pitchDeadzone: 2500,
-        ltThreshold: 0,
+        ltPressThreshold: 4000, ltReleaseThreshold: -4000,
         yawInvert: false, rollInvert: false, pitchInvert: false, throttleInvert: true, ltInvert: false
     });
 
@@ -239,7 +261,10 @@ export default function QuadSetupPage({onOpenConfig}) {
                         {numberField("Pitch", "pitchDeadzone")}
                         {numberField("Yaw", "yawDeadzone")}
                     </Box>
-                    {numberField("Soglia LT", "ltThreshold", -32768, 32767)}
+                    <Box sx={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:2}}>
+                        {numberField("Attivazione LT", "ltPressThreshold", -32768, 32767)}
+                        {numberField("Rilascio LT", "ltReleaseThreshold", -32768, 32767)}
+                    </Box>
                     <Typography variant="subtitle2">Inversione assi</Typography>
                     <Box sx={{display:"flex",flexWrap:"wrap",gap:1}}>
                         {invertField("Inverti Roll", "rollInvert")}
@@ -252,7 +277,7 @@ export default function QuadSetupPage({onOpenConfig}) {
             </Card>
 
             <Alert severity="warning">
-                La soglia LT usa per ora un singolo confronto, senza isteresi. Prima di armare, controlla il verso e il centro di ogni canale nella scheda Receiver di Betaflight e configura separatamente il failsafe.
+                Il grilletto LT usa due soglie distinte: una per attivare e una per disattivare. Questo introduce isteresi senza aggiungere un filtro o un ciclo di elaborazione esterno. Verifica i valori reali del grilletto e mantieni la soglia di attivazione maggiore di quella di rilascio, dopo aver controllato la polarità.
             </Alert>
             <Stack direction={{xs:"column",sm:"row"}} spacing={1}>
                 <Button variant="contained" startIcon={<TuneIcon/>} onClick={applyPreset} fullWidth>
