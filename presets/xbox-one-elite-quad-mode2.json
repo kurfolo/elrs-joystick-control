@@ -216,7 +216,7 @@
       "target": "axis-yaw",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gamepad-axis-throttle",
@@ -224,7 +224,7 @@
       "target": "axis-throttle",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gamepad-axis-lt",
@@ -232,7 +232,7 @@
       "target": "axis-lt",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gamepad-axis-roll",
@@ -240,7 +240,7 @@
       "target": "axis-roll",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gamepad-axis-pitch",
@@ -248,7 +248,7 @@
       "target": "axis-pitch",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-lt-threshold",
@@ -256,7 +256,7 @@
       "target": "lt-held",
       "sourceHandle": "out1",
       "targetHandle": "in2",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-lt-axis",
@@ -264,7 +264,7 @@
       "target": "lt-held",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-yaw-condition",
@@ -272,7 +272,7 @@
       "target": "gate-yaw",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-yaw-axis",
@@ -280,7 +280,7 @@
       "target": "gate-yaw",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-roll-condition",
@@ -288,7 +288,7 @@
       "target": "gate-roll",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-roll-axis",
@@ -296,7 +296,7 @@
       "target": "gate-roll",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-pitch-condition",
@@ -304,7 +304,7 @@
       "target": "gate-pitch",
       "sourceHandle": "out1",
       "targetHandle": "cond1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-gate-pitch-axis",
@@ -312,7 +312,7 @@
       "target": "gate-pitch",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch1",
@@ -320,7 +320,7 @@
       "target": "ch1",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch2",
@@ -328,7 +328,7 @@
       "target": "ch2",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch3",
@@ -336,7 +336,7 @@
       "target": "ch3",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch4",
@@ -344,7 +344,7 @@
       "target": "ch4",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch1-tx",
@@ -352,7 +352,7 @@
       "target": "tx",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch2-tx",
@@ -360,7 +360,7 @@
       "target": "tx",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch3-tx",
@@ -368,7 +368,7 @@
       "target": "tx",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     },
     {
       "id": "e-ch4-tx",
@@ -376,7 +376,7 @@
       "target": "tx",
       "sourceHandle": "out1",
       "targetHandle": "in1",
-      "type": "removable"
+      "type": "rm"
     }
   ],
   "viewport": {
