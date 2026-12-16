@@ -109,7 +109,7 @@ export default function QuadSetupPage({onOpenConfig}) {
             const [pads, txs] = await Promise.all([getGamepads(), getTransmitters()]);
             setGamepads(pads || []);
             setTransmitters(txs || []);
-            if (pads?.length && !gamepadId) {
+            if (pads?.length && (!gamepadId || !pads.some(p => p.getId() === gamepadId))) {
                 setGamepadId(pads[0].getId());
                 setGamepadName(pads[0].getName());
             }
@@ -200,6 +200,7 @@ export default function QuadSetupPage({onOpenConfig}) {
                                    const pad = gamepads.find(p => p.getId() === e.target.value);
                                    if (pad) setGamepadName(pad.getName());
                                }} fullWidth>
+                        {gamepads.length === 0 && <MenuItem value="" disabled>Nessun controller rilevato</MenuItem>}
                         {gamepads.map(p => <MenuItem key={p.getId()} value={p.getId()}>{p.getName()}</MenuItem>)}
                     </TextField>
                     {!gamepads.length && <Typography variant="body2" color="text.secondary">
@@ -257,7 +258,7 @@ export default function QuadSetupPage({onOpenConfig}) {
                 <Button variant="contained" startIcon={<TuneIcon/>} onClick={applyPreset} fullWidth>
                     Applica configurazione e apri il grafo
                 </Button>
-                <Button variant="outlined" onClick={downloadPreset} fullWidth>
+                <Button variant="outlined" onClick={downloadPreset} disabled={!gamepadId.trim()} fullWidth>
                     Scarica configurazione JSON
                 </Button>
             </Stack>
