@@ -1,39 +1,36 @@
-# Quadcopter controller preset (Xbox / Mode 2)
+# Xbox Mode 2 quadcopter setup
 
-This preset is an initial graph for the user's conventional X quadcopter. It uses the existing graph engine and CRSF channel conversion; it does not add a processing/filtering stage, so it does not add intentional control-loop latency.
+The repository now includes a guided **Quadcopter Setup** page in the web application. It creates a graph configuration using the existing input nodes and CRSF output path.
 
-## Channel mapping
+## Guided setup
 
-| RC channel | Function | Xbox axis |
-|---|---|---:|
-| CH1 | Roll | 3 (right stick horizontal) |
-| CH2 | Pitch | 4 (right stick vertical) |
-| CH3 | Throttle | 1 (left stick vertical, inverted) |
-| CH4 | Yaw | 0 (left stick horizontal) |
+1. Start the backend and web application, then connect the Xbox controller and BetaFPV Micro TX.
+2. Open **Quadcopter Setup** from the app menu.
+3. Refresh devices. Select the Xbox controller and confirm the transmitter's serial port. If the transmitter is not detected, enter the COM port manually.
+4. Check the axis assignments and inversion settings. The initial Mode 2 mapping follows the axis numbers identified on the Xbox One Elite controller:
+   - CH1 Roll: axis 3 (right stick horizontal)
+   - CH2 Pitch: axis 4 (right stick vertical)
+   - CH3 Throttle: axis 1 (left stick vertical, inverted by default)
+   - CH4 Yaw: axis 0 (left stick horizontal)
+   - LT enable: axis 2
+5. Set the deadzone for roll, pitch and yaw. The initial value is 2500 raw units.
+6. Press **Apply configuration and open graph**. The app asks for confirmation because this replaces the saved Inputs Config graph in the current browser.
+7. In the graph, enable **Toggle values** to inspect live node values. Open the Xbox Gamepad node to inspect live axes if needed.
+8. Check the Receiver tab in Betaflight with propellers removed and the quad disarmed.
 
-LT is axis 2. The preset compares LT against a configurable threshold (default 0). While LT is released, roll, pitch and yaw output raw 0, which maps to CRSF centre (992). Throttle is not gated by LT.
+## Signal logic
 
-## Import
+LT is compared against a configurable threshold. When LT is released, roll, pitch and yaw are forced to raw zero, which maps to the CRSF centre value (992). Throttle is independent of LT.
 
-1. Open **Inputs Config**.
-2. Expand the lower-left menu and select **Load from file**.
-3. Load `xbox-one-elite-quad-mode2.json`.
-4. Open the **Gamepad** node and select the connected Xbox One Elite device ID (replace the placeholder).
-5. Open the **ELRS Transmitter** node and verify the serial port. The preset starts with `COM5`; change it if Windows assigned another port.
-6. Turn on **Toggle values** and inspect the live values before applying the configuration.
-7. Apply the configuration only with propellers removed and the flight controller disarmed.
+The axis node's built-in deadzone rescales values outside the deadzone; no additional smoothing filter is inserted into the control path.
 
-## Calibration required before use
+## Calibration and safety
 
-- Verify that axis 2 is negative when LT is released and positive when fully pressed. If the device reports the opposite range, change the LT threshold or invert the comparator logic.
-- The LT threshold is a Number node set to 0. Move it to the midpoint of the observed released/pressed values if needed.
-- Verify throttle direction. The preset inverts axis 1 because Xbox vertical axes commonly report negative when pushed up. If the live channel moves in the wrong direction, change the axis inversion.
-- Verify roll and pitch direction against Betaflight's Receiver tab; toggle the relevant axis inversion if needed.
-- The stick deadzone starts at 2500 raw units (about 7.6% of full scale). Tune it from the live values to remove drift without making the centre unnecessarily broad.
-- Confirm Betaflight's channel map and endpoints. This preset assumes AETR-style order: Roll, Pitch, Throttle, Yaw.
+- Verify the LT raw values while released and fully pressed. The default threshold of 0 assumes the released value is negative and the pressed value positive.
+- The current graph uses a single LT threshold; it does not yet implement hysteresis.
+- Verify throttle direction and the roll/pitch/yaw directions in Betaflight's Receiver tab. Change inversion settings if necessary.
+- Confirm the Betaflight channel map. The preset assumes CH1–CH4 are Roll, Pitch, Throttle, Yaw.
+- Configure and test Betaflight failsafe independently. A PC/controller disconnection and a transmitter serial failure must not result in continued uncontrolled output.
+- Do not install propellers until channel direction, endpoints, neutral positions, arming behavior and failsafe have been tested.
 
-## Known limitation
-
-The current graph engine offers threshold comparison but no hysteresis node. The LT gate therefore uses a single threshold and may chatter if the trigger signal fluctuates around that point. A stateful hysteresis node is a planned follow-up; do not treat this first preset as flight-ready.
-
-The app's own documentation marks the application experimental. Configure and verify Betaflight failsafe independently. Do not arm or test with propellers installed until every channel, direction, neutral point, throttle range, link-loss behavior and failsafe has been verified.
+The application itself is experimental. The setup page does not certify the system as flight-ready.
