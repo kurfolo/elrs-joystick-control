@@ -60,7 +60,7 @@ function makeGraph(settings) {
         negate_condition: "false"
     });
     addNode("lt-inactive-case", "case", "LT release case", 690, 720, {
-        input_default: 0,
+        input_default: "0",
         negate_condition: "false"
     });
     addEdge("e-lt-active-condition", "lt-press-compare", "lt-active-case", "cond1");
@@ -68,30 +68,30 @@ function makeGraph(settings) {
 
     addNode("lt-hysteresis", "switch", "LT with hysteresis", 560, 900, {
         output_sticky: "true",
-        output_default: 0
+        output_default: "0"
     });
     addEdge("e-lt-active-switch", "lt-active-case", "lt-hysteresis", "in1");
     addEdge("e-lt-inactive-switch", "lt-inactive-case", "lt-hysteresis", "in1");
 
     for (const [axis, label, x] of [["yaw", "Yaw", 120], ["roll", "Roll", 580], ["pitch", "Pitch", 1040]]) {
         addNode(`gate-${axis}`, "if", `${label} enabled by LT`, x, 1080, {
-            right_default: 0,
+            right_default: "0",
             negate_condition: "false"
         });
         addEdge(`e-${axis}-condition`, "lt-hysteresis", `gate-${axis}`, "cond1");
         addEdge(`e-${axis}-axis`, `axis-${axis}`, `gate-${axis}`, "in1");
     }
 
-    addNode("ch1", "channel", "CH1 · Roll", 470, 950, {number: 1});
-    addNode("ch2", "channel", "CH2 · Pitch", 690, 950, {number: 2});
-    addNode("ch3", "channel", "CH3 · Throttle", 910, 950, {number: 3});
-    addNode("ch4", "channel", "CH4 · Yaw", 1130, 950, {number: 4});
+    addNode("ch1", "channel", "CH1 · Roll", 470, 1320, {number: 1});
+    addNode("ch2", "channel", "CH2 · Pitch", 690, 1320, {number: 2});
+    addNode("ch3", "channel", "CH3 · Throttle", 910, 1320, {number: 3});
+    addNode("ch4", "channel", "CH4 · Yaw", 1130, 1320, {number: 4});
     addEdge("e-ch1", "gate-roll", "ch1");
     addEdge("e-ch2", "gate-pitch", "ch2");
     addEdge("e-ch3", "axis-throttle", "ch3");
     addEdge("e-ch4", "gate-yaw", "ch4");
 
-    addNode("tx", "tx", "BetaFPV Micro TX", 800, 1180, {
+    addNode("tx", "tx", "BetaFPV Micro TX", 800, 1550, {
         name: settings.transmitterName || "BetaFPV Micro TX 1W",
         port: settings.serialPort
     });
@@ -102,7 +102,7 @@ function makeGraph(settings) {
     return {
         nodes,
         edges,
-        viewport: {x: 0, y: 0, zoom: 0.55},
+        viewport: {x: 0, y: 0, zoom: 0.45},
         metadata: {
             key: InputsConfigKey,
             details: {title: "Xbox Mode 2 quadcopter setup"}
