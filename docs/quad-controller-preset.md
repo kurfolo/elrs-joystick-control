@@ -20,7 +20,7 @@ The repository now includes a guided **Quadcopter Setup** page in the web applic
 
 ## Signal logic
 
-LT is compared against a configurable threshold. When LT is released, roll, pitch and yaw are forced to raw zero, which maps to the CRSF centre value (992). Throttle is independent of LT.
+LT uses two thresholds and a sticky switch to implement hysteresis. With the default polarity, it activates above +4000 raw units and deactivates below -4000. Between those values it retains its previous state. On startup, the initial state is inactive. When LT is inactive, roll, pitch and yaw are forced to raw zero, which maps to the CRSF centre value (992). Throttle is independent of LT.
 
 The axis node's built-in deadzone rescales values outside the deadzone; no additional smoothing filter is inserted into the control path.
 
