@@ -8,9 +8,9 @@ import {
     Alert, Box, Button, Card, Checkbox, FormControlLabel, MenuItem,
     Stack, TextField, Typography
 } from "@mui/material";
-import {getGamepads, getTransmitters} from "../../misc/server";
-import {showError} from "../../misc/notifications";
-import {storageSet} from "../../misc/storage";
+import {getGamepads, getTransmitters} from "../misc/server";
+import {showError} from "../misc/notifications";
+import {storageSet} from "../misc/storage";
 import {InputsConfigKey} from "./inputs_config/misc/constants";
 
 const AXIS_OPTIONS = [0, 1, 2, 3, 4, 5].map(value => ({value, label: `Axis ${value}`}));
