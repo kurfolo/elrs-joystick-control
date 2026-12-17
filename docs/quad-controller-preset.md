@@ -12,6 +12,7 @@ The repository now includes a guided **Quadcopter Setup** page in the web applic
    - CH2 Pitch: axis 4 (right stick vertical)
    - CH3 Throttle: axis 1 (left stick vertical, inverted by default)
    - CH4 Yaw: axis 0 (left stick horizontal)
+   - CH5 ARM / AUX1: button 0 (normally A; verify the index in the Gamepads page)
    - LT enable: axis 2
 5. Set the deadzone for roll, pitch and yaw. The initial value is 2500 raw units.
 6. Press **Apply configuration and open graph**. The app asks for confirmation because this replaces the saved Inputs Config graph in the current browser.
