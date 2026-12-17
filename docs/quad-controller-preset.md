@@ -26,8 +26,8 @@ The axis node's built-in deadzone rescales values outside the deadzone; no addit
 
 ## Calibration and safety
 
-- Verify the LT raw values while released and fully pressed. The default threshold of 0 assumes the released value is negative and the pressed value positive. If the sign is reversed, enable **Inverti LT** in the guided page.
-- The current graph uses a single LT threshold; it does not yet implement hysteresis.
+- Verify the LT raw values while released and fully pressed. With the default polarity, the preset activates above +4000 and releases below -4000. If the sign is reversed, enable **Inverti LT** in the guided page.
+- Keep the activation threshold greater than the release threshold. The guided page checks this ordering and validates that all thresholds and deadzones are integers in the supported raw-value range.
 - Verify throttle direction and the roll/pitch/yaw directions in Betaflight's Receiver tab. Change inversion settings if necessary.
 - Confirm the Betaflight channel map. The preset assumes CH1–CH4 are Roll, Pitch, Throttle, Yaw.
 - Configure and test Betaflight failsafe independently. A PC/controller disconnection and a transmitter serial failure must not result in continued uncontrolled output.
