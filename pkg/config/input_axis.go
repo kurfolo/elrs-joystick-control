@@ -12,10 +12,11 @@ import (
 )
 
 type AxisT struct {
-	Input        *IOHolder      `json:"input"`
-	Number       int32          `json:"number"`
-	OutputInvert bool           `json:"output_invert"`
-	Deadzone     *util.RawValue `json:"deadzone"`
+	Input         *IOHolder      `json:"input"`
+	Number        int32          `json:"number"`
+	OutputInvert  bool           `json:"output_invert"`
+	Deadzone      *util.RawValue `json:"deadzone"`
+	OutputDefault *util.RawValue `json:"output_default"`
 }
 
 // InputAxis *** Axis ***
@@ -84,7 +85,10 @@ func (i *InputAxis) _Eval(c *Config) (src IOType, out util.RawValue, ch util.Cha
 
 	switch in := (src).(type) {
 	case *InputGamepad:
-		if gamepad, ok = c.GetInputGamepad(in.Gamepad.Id); !ok {
+		if gamepad, ok = c.GetInputGamepad(in.Gamepad.Id); !ok || gamepad == nil || gamepad.Joy == nil || !gamepad.Joy.Attached() {
+			if i.Axis.OutputDefault != nil {
+				return nil, *i.Axis.OutputDefault, -1, false
+			}
 			return nil, 0, -1, true
 		}
 

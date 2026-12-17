@@ -255,6 +255,10 @@ definitions:
             description: Deadzone amount around the center position
             type: integer
             default: 0
+          output_default:
+            title: Disconnected output
+            description: Raw output value to use when the gamepad is missing or disconnected. Leave unset to preserve the standard NaN behavior.
+            type: integer
           input:
             title: Gamepad
             $meta:
