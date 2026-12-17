@@ -20,7 +20,7 @@ The repository now includes a guided **Quadcopter Setup** page in the web applic
 
 ## Signal logic
 
-LT uses two thresholds and a sticky switch to implement hysteresis. With the default polarity, it activates above +4000 raw units and deactivates below -4000. Between those values it retains its previous state. On startup, the initial state is inactive. When LT is inactive, roll, pitch and yaw are forced to raw zero, which maps to the CRSF centre value (992). Throttle is independent of LT.
+LT uses two thresholds and a sticky switch to implement hysteresis. With the default polarity, it activates above +4000 raw units and deactivates below -4000. Between those values it retains its previous state. On startup, the initial state is inactive. When LT is inactive, roll, pitch and yaw are forced to raw zero, which maps to the CRSF centre value (992). Throttle is independent of LT. CH5/AUX1 is a hold-to-arm command: the selected button must remain pressed to keep ARM active, and releasing it sends the inactive value.
 
 The axis node's built-in deadzone rescales values outside the deadzone; no additional smoothing filter is inserted into the control path.
 
@@ -30,7 +30,9 @@ The axis node's built-in deadzone rescales values outside the deadzone; no addit
 - Keep the activation threshold greater than the release threshold. The guided page checks this ordering and validates that all thresholds and deadzones are integers in the supported raw-value range.
 - Verify throttle direction and the roll/pitch/yaw directions in Betaflight's Receiver tab. Change inversion settings if necessary.
 - Confirm the Betaflight channel map. The preset assumes CH1–CH4 are Roll, Pitch, Throttle, Yaw.
-- Configure and test Betaflight failsafe independently. A PC/controller disconnection and a transmitter serial failure must not result in continued uncontrolled output.
-- Do not install propellers until channel direction, endpoints, neutral positions, arming behavior and failsafe have been tested.
+- If the selected gamepad is missing or disconnected, the configured axis fallback values send neutral Roll/Pitch/Yaw, minimum Throttle, inactive LT and inactive ARM. The controller must be reconnected before control resumes; restart the application if it does not reappear in the device list.
+- In Betaflight, map CH5/AUX1 to ARM and configure its range for the high channel value. Verify that pressing the selected button arms and releasing it disarms. Keep the propellers removed during this check.
+- Configure and test Betaflight failsafe independently. The graph's controller-disconnect fallback does not protect against a frozen application, PC power loss, USB/serial failure, RF link loss or incorrect Betaflight failsafe settings.
+- Do not install propellers until channel direction, endpoints, neutral positions, arming/disarming behavior, controller-disconnect behavior and failsafe have been tested.
 
 The application itself is experimental. The setup page does not certify the system as flight-ready.
