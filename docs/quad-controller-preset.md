@@ -31,7 +31,7 @@ The axis node's built-in deadzone rescales values outside the deadzone; no addit
 - Keep the activation threshold greater than the release threshold. The guided page checks this ordering and validates that all thresholds and deadzones are integers in the supported raw-value range.
 - Verify throttle direction and the roll/pitch/yaw directions in Betaflight's Receiver tab. Change inversion settings if necessary.
 - Confirm the Betaflight channel map. The preset assumes CH1–CH4 are Roll, Pitch, Throttle, Yaw.
-- If the selected gamepad is missing or disconnected, the configured axis fallback values send neutral Roll/Pitch/Yaw, minimum Throttle, inactive LT and inactive ARM. The controller must be reconnected before control resumes; restart the application if it does not reappear in the device list.
+- If the selected gamepad is missing or disconnected, the configured axis fallback values send neutral Roll/Pitch/Yaw, minimum Throttle, inactive LT and inactive ARM. Dynamic gamepad hot-plug re-enumeration is not implemented: after disconnecting the controller, restart the application before reconnecting and using it again.
 - In Betaflight, map CH5/AUX1 to ARM and configure its range for the high channel value. Verify that pressing the selected button arms and releasing it disarms. Keep the propellers removed during this check.
 - Configure and test Betaflight failsafe independently. The graph's controller-disconnect fallback does not protect against a frozen application, PC power loss, USB/serial failure, RF link loss or incorrect Betaflight failsafe settings.
 - Do not install propellers until channel direction, endpoints, neutral positions, arming/disarming behavior, controller-disconnect behavior and failsafe have been tested.
