@@ -74,9 +74,9 @@ func (i *InputButton) _Eval(c *Config) (src IOType, out util.RawValue, ch util.C
 
 	switch in := (src).(type) {
 	case *InputGamepad:
-		if gamepad, ok = c.GetInputGamepad(in.Gamepad.Id); !ok {
-			return nil, 0, -1, true
-		}
+		if gamepad, ok = c.GetInputGamepad(in.Gamepad.Id); !ok || gamepad == nil || gamepad.Joy == nil || !gamepad.Joy.Attached() {
+            return nil, *i.Button.InactiveValue, -1, false
+        }
 		if gamepad.Button(int(i.Button.Number)) != 0 {
 			return nil, *i.Button.ActiveValue, -1, false
 		}
