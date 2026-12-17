@@ -7,13 +7,44 @@ import {
     Alert, Box, Button, Card, Checkbox, FormControlLabel, MenuItem,
     Stack, TextField, Typography
 } from "@mui/material";
-import TuneIcon from "@mui/icons-material/Tune";
 import {getGamepads, getTransmitters} from "../../misc/server";
 import {showError} from "../../misc/notifications";
 import {storageSet} from "../../misc/storage";
 import {InputsConfigKey} from "./inputs_config/misc/constants";
 
 const AXIS_OPTIONS = [0, 1, 2, 3, 4, 5].map(value => ({value, label: `Axis ${value}`}));
+
+function validateSettings(settings) {
+    const axes = [settings.rollAxis, settings.pitchAxis, settings.throttleAxis, settings.yawAxis, settings.ltAxis];
+    if (new Set(axes).size !== axes.length) {
+        return "Ogni comando deve usare un asse distinto: controlla Roll, Pitch, Throttle, Yaw e LT.";
+    }
+
+    for (const [label, value] of [
+        ["Deadzone Roll", settings.rollDeadzone],
+        ["Deadzone Pitch", settings.pitchDeadzone],
+        ["Deadzone Yaw", settings.yawDeadzone]
+    ]) {
+        if (!Number.isInteger(value) || value < 0 || value > 32767) {
+            return `${label}: inserisci un intero tra 0 e 32767.`;
+        }
+    }
+
+    for (const [label, value] of [
+        ["Attivazione LT", settings.ltPressThreshold],
+        ["Rilascio LT", settings.ltReleaseThreshold]
+    ]) {
+        if (!Number.isInteger(value) || value < -32768 || value > 32767) {
+            return `${label}: inserisci un intero tra -32768 e 32767.`;
+        }
+    }
+
+    if (settings.ltPressThreshold <= settings.ltReleaseThreshold) {
+        return "La soglia di attivazione LT deve essere maggiore della soglia di rilascio per mantenere l'isteresi.";
+    }
+
+    return "";
+}
 
 function makeGraph(settings) {
     const nodes = [];
@@ -156,6 +187,12 @@ export default function QuadSetupPage({onOpenConfig}) {
     const selectedGamepad = useMemo(() => gamepads.find(p => p.getId() === gamepadId), [gamepads, gamepadId]);
 
     const applyPreset = () => {
+        setError("");
+        const validationError = validateSettings(settings);
+        if (validationError) {
+            setError(validationError);
+            return;
+        }
         if (!gamepadId.trim()) {
             setError("Seleziona il controller Xbox oppure inserisci il suo identificativo nella pagina Gamepads.");
             return;
@@ -179,6 +216,16 @@ export default function QuadSetupPage({onOpenConfig}) {
     };
 
     const downloadPreset = () => {
+        setError("");
+        const validationError = validateSettings(settings);
+        if (validationError) {
+            setError(validationError);
+            return;
+        }
+        if (!gamepadId.trim() || !serialPort.trim()) {
+            setError("Seleziona un controller e inserisci la porta seriale del modulo trasmettitore prima di esportare la configurazione.");
+            return;
+        }
         const graph = makeGraph({...settings, gamepadId, gamepadName, serialPort, transmitterName});
         const blob = new Blob([JSON.stringify(graph, null, 2)], {type: "application/json"});
         const url = URL.createObjectURL(blob);
@@ -198,7 +245,7 @@ export default function QuadSetupPage({onOpenConfig}) {
     );
     const numberField = (label, key, min = 0, max = 32767) => (
         <TextField size="small" type="number" label={label} value={settings[key]}
-                   onChange={updateNumber(key)} inputProps={{min, max}} fullWidth/>
+                   onChange={updateNumber(key)} inputProps={{min, max, step: 1}} fullWidth/>
     );
     const invertField = (label, key) => (
         <FormControlLabel control={<Checkbox checked={settings[key]} onChange={e => update(key, e.target.checked)}/>} label={label}/>
