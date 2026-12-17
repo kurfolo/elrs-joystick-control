@@ -24,7 +24,8 @@
         "label": "Yaw · axis 0",
         "number": 0,
         "deadzone": 2500,
-        "output_invert": "false"
+        "output_invert": "false",
+        "output_default": 0
       }
     },
     {
@@ -38,7 +39,8 @@
         "label": "Throttle · axis 1",
         "number": 1,
         "deadzone": 0,
-        "output_invert": "true"
+        "output_invert": "true",
+        "output_default": -32768
       }
     },
     {
@@ -52,7 +54,8 @@
         "label": "LT enable · axis 2",
         "number": 2,
         "deadzone": 0,
-        "output_invert": "false"
+        "output_invert": "false",
+        "output_default": -32768
       }
     },
     {
@@ -66,7 +69,8 @@
         "label": "Roll · axis 3",
         "number": 3,
         "deadzone": 2500,
-        "output_invert": "false"
+        "output_invert": "false",
+        "output_default": 0
       }
     },
     {
@@ -80,7 +84,8 @@
         "label": "Pitch · axis 4",
         "number": 4,
         "deadzone": 2500,
-        "output_invert": "false"
+        "output_invert": "false",
+        "output_default": 0
       }
     },
     {
@@ -264,12 +269,38 @@
       "type": "tx",
       "position": {
         "x": 800,
-        "y": 1550
+        "y": 1700
       },
       "data": {
         "label": "BetaFPV Micro TX",
         "name": "BetaFPV Micro TX 1W",
         "port": "COM5"
+      }
+    },
+    {
+      "id": "button-arm",
+      "type": "button",
+      "position": {
+        "x": 1320,
+        "y": 260
+      },
+      "data": {
+        "label": "ARM · button 0",
+        "number": 0,
+        "active_value": 32767,
+        "inactive_value": -32768
+      }
+    },
+    {
+      "id": "ch5",
+      "type": "channel",
+      "position": {
+        "x": 1350,
+        "y": 1320
+      },
+      "data": {
+        "label": "CH5 · Arm / AUX1",
+        "number": 5
       }
     }
   ],
@@ -485,6 +516,30 @@
     {
       "id": "e-ch4-tx",
       "source": "ch4",
+      "target": "tx",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-gamepad-arm",
+      "source": "gamepad",
+      "target": "button-arm",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-ch5",
+      "source": "button-arm",
+      "target": "ch5",
+      "sourceHandle": "out1",
+      "targetHandle": "in1",
+      "type": "rm"
+    },
+    {
+      "id": "e-ch5-tx",
+      "source": "ch5",
       "target": "tx",
       "sourceHandle": "out1",
       "targetHandle": "in1",
