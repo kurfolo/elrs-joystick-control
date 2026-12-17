@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: FS-0.9-or-later
 
 import React, {useCallback, useEffect, useMemo, useState} from "react";
+import TuneIcon from "@mui/icons-material/Tune";
 import {
     Alert, Box, Button, Card, Checkbox, FormControlLabel, MenuItem,
     Stack, TextField, Typography
