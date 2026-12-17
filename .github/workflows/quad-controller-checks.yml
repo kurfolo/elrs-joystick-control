@@ -1,0 +1,44 @@
+name: Quad controller checks
+
+on:
+  push:
+    branches:
+      - quad-controller
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Go tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install SDL2 development libraries
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev
+      - name: Run Go tests
+        run: go test ./...
+      - name: Build application
+        run: go build -trimpath -o elrs-joystick-control ./cmd/elrs-joystick-control/.
+
+  frontend:
+    name: Web UI build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: webapp/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web UI
+        run: npm run build
