@@ -13,11 +13,15 @@ import {storageSet} from "../../misc/storage";
 import {InputsConfigKey} from "./inputs_config/misc/constants";
 
 const AXIS_OPTIONS = [0, 1, 2, 3, 4, 5].map(value => ({value, label: `Axis ${value}`}));
+const BUTTON_OPTIONS = Array.from({length: 16}, (_, value) => ({value, label: `Button ${value}`}));
 
 function validateSettings(settings) {
     const axes = [settings.rollAxis, settings.pitchAxis, settings.throttleAxis, settings.yawAxis, settings.ltAxis];
     if (new Set(axes).size !== axes.length) {
         return "Ogni comando deve usare un asse distinto: controlla Roll, Pitch, Throttle, Yaw e LT.";
+    }
+    if (!Number.isInteger(settings.armButton) || settings.armButton < 0 || settings.armButton > 15) {
+        return "Seleziona un indice pulsante ARM valido (0–15).";
     }
 
     for (const [label, value] of [
@@ -62,20 +66,28 @@ function makeGraph(settings) {
     });
 
     const axes = [
-        ["yaw", "Yaw", settings.yawAxis, settings.yawDeadzone, settings.yawInvert, 50],
-        ["throttle", "Throttle", settings.throttleAxis, 0, settings.throttleInvert, 300],
-        ["lt", "LT enable", settings.ltAxis, 0, settings.ltInvert, 550],
-        ["roll", "Roll", settings.rollAxis, settings.rollDeadzone, settings.rollInvert, 800],
-        ["pitch", "Pitch", settings.pitchAxis, settings.pitchDeadzone, settings.pitchInvert, 1050]
+        ["yaw", "Yaw", settings.yawAxis, settings.yawDeadzone, settings.yawInvert, 50, 0],
+        ["throttle", "Throttle", settings.throttleAxis, 0, settings.throttleInvert, 300, -32768],
+        ["lt", "LT enable", settings.ltAxis, 0, settings.ltInvert, 550, -32768],
+        ["roll", "Roll", settings.rollAxis, settings.rollDeadzone, settings.rollInvert, 800, 0],
+        ["pitch", "Pitch", settings.pitchAxis, settings.pitchDeadzone, settings.pitchInvert, 1050, 0]
     ];
-    for (const [key, label, number, deadzone, invert, x] of axes) {
+    for (const [key, label, number, deadzone, invert, x, outputDefault] of axes) {
         addNode(`axis-${key}`, "axis", `${label} · axis ${number}`, x, 260, {
             number,
             deadzone,
-            output_invert: String(Boolean(invert))
+            output_invert: String(Boolean(invert)),
+            output_default: outputDefault
         });
         addEdge(`e-gamepad-${key}`, "gamepad", `axis-${key}`);
     }
+
+    addNode("button-arm", "button", `ARM · button ${settings.armButton}`, 1320, 260, {
+        number: settings.armButton,
+        active_value: 32767,
+        inactive_value: -32768
+    });
+    addEdge("e-gamepad-arm", "gamepad", "button-arm");
 
     addNode("lt-press-threshold", "number", "LT activation threshold", 430, 430, {output: settings.ltPressThreshold});
     addNode("lt-release-threshold", "number", "LT release threshold", 690, 430, {output: settings.ltReleaseThreshold});
@@ -117,16 +129,18 @@ function makeGraph(settings) {
     addNode("ch2", "channel", "CH2 · Pitch", 690, 1320, {number: 2});
     addNode("ch3", "channel", "CH3 · Throttle", 910, 1320, {number: 3});
     addNode("ch4", "channel", "CH4 · Yaw", 1130, 1320, {number: 4});
+    addNode("ch5", "channel", "CH5 · Arm / AUX1", 1350, 1320, {number: 5});
     addEdge("e-ch1", "gate-roll", "ch1");
     addEdge("e-ch2", "gate-pitch", "ch2");
     addEdge("e-ch3", "axis-throttle", "ch3");
     addEdge("e-ch4", "gate-yaw", "ch4");
+    addEdge("e-ch5", "button-arm", "ch5");
 
-    addNode("tx", "tx", "BetaFPV Micro TX", 800, 1550, {
+    addNode("tx", "tx", "BetaFPV Micro TX", 800, 1700, {
         name: settings.transmitterName || "BetaFPV Micro TX 1W",
         port: settings.serialPort
     });
-    for (const channel of ["ch1", "ch2", "ch3", "ch4"]) {
+    for (const channel of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
         addEdge(`e-${channel}-tx`, channel, "tx");
     }
 
@@ -151,6 +165,7 @@ export default function QuadSetupPage({onOpenConfig}) {
     const [error, setError] = useState("");
     const [settings, setSettings] = useState({
         yawAxis: 0, throttleAxis: 1, ltAxis: 2, rollAxis: 3, pitchAxis: 4,
+        armButton: 0,
         yawDeadzone: 2500, rollDeadzone: 2500, pitchDeadzone: 2500,
         ltPressThreshold: 4000, ltReleaseThreshold: -4000,
         yawInvert: false, rollInvert: false, pitchInvert: false, throttleInvert: true, ltInvert: false
@@ -255,7 +270,8 @@ export default function QuadSetupPage({onOpenConfig}) {
         <Stack spacing={2} sx={{pb: 4}}>
             <Alert severity="info">
                 Procedura guidata per il quadricottero X. Genera la configurazione usando il grafo già presente nel programma:
-                non aggiunge filtri software né un ulteriore ciclo di elaborazione agli stick.
+                non aggiunge filtri software né un ulteriore ciclo di elaborazione agli stick. In caso di disconnessione del controller,
+                gli assi assumono valori sicuri e il canale ARM viene disattivato.
             </Alert>
             {error && <Alert severity="error">{error}</Alert>}
 
@@ -302,6 +318,13 @@ export default function QuadSetupPage({onOpenConfig}) {
                         {axisField("Yaw", "yawAxis")}
                         {axisField("LT · abilitazione", "ltAxis")}
                     </Box>
+                    <TextField select label="Pulsante ARM (tenere premuto)" size="small" value={settings.armButton}
+                               onChange={e => update("armButton", Number(e.target.value))} fullWidth>
+                        {BUTTON_OPTIONS.map(option => <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>)}
+                    </TextField>
+                    <Typography variant="body2" color="text.secondary">
+                        CH5 / AUX1: il pulsante selezionato attiva ARM solo mentre è tenuto premuto. L'indice 0 corrisponde normalmente al pulsante A, ma verificalo nella pagina Gamepads.
+                    </Typography>
                     <Typography variant="subtitle2">Deadzone degli stick</Typography>
                     <Box sx={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:2}}>
                         {numberField("Roll", "rollDeadzone")}
