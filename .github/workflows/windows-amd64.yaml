@@ -18,15 +18,15 @@ jobs:
         run: docker pull oneeyefpv/windows-amd64-builder
       - name: Build binary
         run: >
-          docker run -m 4096m -v ${{ github.workspace }}:C:\\app -t oneeyefpv/windows-amd64-builder /S /C "
-          cd /d C:\\app\\webapp &&
+          docker run -m 4096m -v ${{ github.workspace }}:C:\app -t oneeyefpv/windows-amd64-builder /S /C "
+          cd /d C:\app\webapp &&
           npm ci &&
           set NODE_OPTIONS=--openssl-legacy-provider &&
           npm run build &&
-          cd /d C:\\app &&
+          cd /d C:\app &&
           go generate ./... &&
-          go build -trimpath -tags static -o elrs-joystick-control.exe .\\cmd\\elrs-joystick-control\\. &&
-          go run scripts\\cmd\\build-release-zip\\build-release-zip.go --location C:\\app --prefix elrs-joystick-control --files *.exe,LICENSE* "
+          go build -trimpath -tags static -o elrs-joystick-control.exe .\cmd\elrs-joystick-control\. &&
+          go run scripts\cmd\build-release-zip\build-release-zip.go --location C:\app --prefix elrs-joystick-control --files *.exe,LICENSE* "
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
